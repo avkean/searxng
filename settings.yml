@@ -57,6 +57,13 @@ plugins:
   searx.plugins.tracker_url_remover.SXNGPlugin:
     active: true
 
+# Google now hides the target of its result links in a token SearXNG can't
+# read, so those results come through as "http:///url?...". Drop results
+# with no hostname.
+hostnames:
+  remove:
+    - '^$'
+
 categories_as_tabs:
   general:
   images:
