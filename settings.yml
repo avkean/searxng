@@ -74,6 +74,9 @@ engines:
   # IP. Google's order leads, the other engines fill in. Higher than 4 only
   # pushes out useful extras from DuckDuckGo.
   - name: s1search
+    engine: system1
+    timeout: 3.0
+    network: ipv4
     disabled: false
     inactive: false
     weight: 4

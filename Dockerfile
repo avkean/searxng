@@ -14,3 +14,5 @@ RUN sed -i \
     searx/templates/simple/base.html \
  && grep -q "filename='avkean.css'" searx/templates/simple/base.html \
  && grep -q "filename='avkean.js'" searx/templates/simple/base.html
+
+COPY system1.py searx/engines/
