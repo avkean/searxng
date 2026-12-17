@@ -19,8 +19,7 @@ search:
   # Site icons next to results. The server fetches and caches them, so
   # visitors never contact DuckDuckGo.
   favicon_resolver: duckduckgo
-  # Blocks are mostly one-offs now, so pause an engine for a minute, not
-  # hours. MetaCrawler sits behind Cloudflare.
+  # Retry blocked engines after a minute.
   suspended_times:
     SearxEngineAccessDenied: 60
     SearxEngineCaptcha: 60
@@ -74,13 +73,10 @@ engines:
   # Google's results, from System1. It takes the region from the server's
   # IP. Google's order leads, the other engines fill in. Higher than 4 only
   # pushes out useful extras from DuckDuckGo.
-  - name: metacrawler
+  - name: s1search
     disabled: false
     inactive: false
     weight: 4
-    # Cloudflare turns away the odd request, a second try gets through
-    retries: 1
-    retry_on_http_error: [403]
   # Google blocks almost every request from anything that isn't a full
   # browser. Kept on so a fix in upstream SearXNG arrives with the nightly
   # update. Google gives the server's IPv4 address much worse results.
